@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Infinite Love Story</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Love Theme and Floating Hearts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Solid light pink background for improved visibility */
+            background: #FDD7E4; 
+            min-height: 100vh;
+            overflow-x: hidden; /* Prevent horizontal scroll from animation */
+        }
+        
+        /* Enforce a 1:1 aspect ratio for the image containers */
+        .gallery-item-ratio {
+            padding-bottom: 100%; 
+            position: relative;
+        }
+        .gallery-item-ratio img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Persistent Floating Heart Animation CSS --- */
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) rotate(-45deg) scale(0.5);
+            }
+            10% {
+                /* Increased base opacity for better visibility */
+                opacity: 0.95; 
+            }
+            90% {
+                opacity: 0.95; 
+            }
+            100% {
+                opacity: 0;
+                /* Increased vertical travel distance */
+                transform: translate(50px, -300vh) rotate(-45deg) scale(1.2);
+            }
+        }
+
+        /* CSS for the basic heart shape */
+        .heart {
+            position: absolute;
+            /* Deeper Rose Red */
+            background: #D80058; 
+            transform: rotate(-45deg);
+            z-index: 0; 
+            pointer-events: none; 
+            animation: float-up infinite linear;
+        }
+        
+        /* Creates the two lobes of the heart */
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+        }
+        
+        .heart::before { top: -50%; left: 0; }
+        .heart::after { left: 50%; top: 0; }
+
+        /* UPDATED: Increased Custom heart sizes for better visibility */
+        .heart-sm { width: 18px; height: 18px; opacity: 0.85; }
+        .heart-md { width: 28px; height: 28px; opacity: 0.9; }
+        .heart-lg { width: 36px; height: 36px; opacity: 0.95; }
+
+
+        /* --- Burst Heart Animation CSS for Click Effect (Unchanged) --- */
+        @keyframes burst-fade {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(-45deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--end-x), var(--end-y)) scale(0.2) rotate(135deg);
+            }
+        }
+
+        .burst-heart {
+            position: fixed; 
+            background: #ff69b4; 
+            z-index: 100; 
+            pointer-events: none;
+            width: 40px; 
+            height: 40px; 
+            animation: burst-fade 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; 
+        }
+        
+        .burst-heart::before, .burst-heart::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+        }
+        
+        .burst-heart::before { top: -50%; left: 0; }
+        .burst-heart::after { left: 50%; top: 0; }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Floating Heart Background Layer (30 hearts, increased visibility) -->
+    <div id="heart-background" class="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <!-- 30 Hearts with varied positions and delays -->
+        <div class="heart heart-sm" style="left: 10%; bottom: -450px; animation-duration: 20s; animation-delay: 0s;"></div>
+        <div class="heart heart-md" style="left: 30%; bottom: -900px; animation-duration: 30s; animation-delay: 3s;"></div>
+        <div class="heart heart-lg" style="left: 50%; bottom: -1800px; animation-duration: 40s; animation-delay: 7s;"></div>
+        <div class="heart heart-sm" style="left: 70%; bottom: -1350px; animation-duration: 25s; animation-delay: 5s;"></div>
+        <div class="heart heart-md" style="left: 85%; bottom: -450px; animation-duration: 18s; animation-delay: 1s;"></div>
+        <div class="heart heart-lg" style="left: 20%; bottom: -2700px; animation-duration: 50s; animation-delay: 10s;"></div>
+        <div class="heart heart-sm" style="left: 65%; bottom: -3600px; animation-duration: 28s; animation-delay: 15s;"></div>
+        <div class="heart heart-md" style="left: 40%; bottom: -4500px; animation-duration: 35s; animation-delay: 8s;"></div>
+        <div class="heart heart-sm" style="left: 5%; bottom: -1080px; animation-duration: 22s; animation-delay: 2s;"></div>
+        <div class="heart heart-md" style="left: 25%; bottom: -2250px; animation-duration: 32s; animation-delay: 12s;"></div>
+        <div class="heart heart-lg" style="left: 75%; bottom: -3150px; animation-duration: 45s; animation-delay: 18s;"></div>
+        <div class="heart heart-sm" style="left: 90%; bottom: -540px; animation-duration: 19s; animation-delay: 4s;"></div>
+        <div class="heart heart-md" style="left: 45%; bottom: -1350px; animation-duration: 26s; animation-delay: 6s;"></div>
+        <div class="heart heart-sm" style="left: 55%; bottom: -4050px; animation-duration: 38s; animation-delay: 14s;"></div>
+        <div class="heart heart-lg" style="left: 15%; bottom: -5220px; animation-duration: 55s; animation-delay: 20s;"></div>
+        
+        <!-- Added 15 New Hearts for higher density -->
+        <div class="heart heart-sm" style="left: 15%; bottom: -720px; animation-duration: 21s; animation-delay: 1s;"></div>
+        <div class="heart heart-md" style="left: 35%; bottom: -1620px; animation-duration: 31s; animation-delay: 4s;"></div>
+        <div class="heart heart-lg" style="left: 55%; bottom: -2250px; animation-duration: 42s; animation-delay: 9s;"></div>
+        <div class="heart heart-sm" style="left: 75%; bottom: -1800px; animation-duration: 27s; animation-delay: 6s;"></div>
+        <div class="heart heart-md" style="left: 80%; bottom: -90px; animation-duration: 19s; animation-delay: 2s;"></div>
+        <div class="heart heart-lg" style="left: 25%; bottom: -3150px; animation-duration: 52s; animation-delay: 11s;"></div>
+        <div class="heart heart-sm" style="left: 60%; bottom: -3780px; animation-duration: 29s; animation-delay: 16s;"></div>
+        <div class="heart heart-md" style="left: 48%; bottom: -4680px; animation-duration: 37s; animation-delay: 13s;"></div>
+        <div class="heart heart-sm" style="left: 8%; bottom: -1350px; animation-duration: 24s; animation-delay: 3s;"></div>
+        <div class="heart heart-md" style="left: 28%; bottom: -2520px; animation-duration: 33s; animation-delay: 17s;"></div>
+        <div class="heart heart-lg" style="left: 72%; bottom: -3420px; animation-duration: 48s; animation-delay: 19s;"></div>
+        <div class="heart heart-sm" style="left: 95%; bottom: -810px; animation-duration: 17s; animation-delay: 5s;"></div>
+        <div class="heart heart-md" style="left: 42%; bottom: -1080px; animation-duration: 27s; animation-delay: 7s;"></div>
+        <div class="heart heart-sm" style="left: 58%; bottom: -4320px; animation-duration: 39s; animation-delay: 15s;"></div>
+        <div class="heart heart-lg" style="left: 12%; bottom: -5220px; animation-duration: 56s; animation-delay: 21s;"></div>
+        <!-- Added even more hearts for higher density -->
+        <div class="heart heart-sm" style="left: 92%; bottom: -600px; animation-duration: 23s; animation-delay: 3s;"></div>
+        <div class="heart heart-md" style="left: 22%; bottom: -1500px; animation-duration: 33s; animation-delay: 6s;"></div>
+        <div class="heart heart-lg" style="left: 62%; bottom: -2100px; animation-duration: 44s; animation-delay: 11s;"></div>
+        <div class="heart heart-sm" style="left: 82%; bottom: -1650px; animation-duration: 29s; animation-delay: 8s;"></div>
+        <div class="heart heart-md" style="left: 77%; bottom: -50px; animation-duration: 21s; animation-delay: 4s;"></div>
+        <div class="heart heart-lg" style="left: 32%; bottom: -3000px; animation-duration: 54s; animation-delay: 13s;"></div>
+        <div class="heart heart-sm" style="left: 57%; bottom: -3630px; animation-duration: 31s; animation-delay: 18s;"></div>
+        <div class="heart heart-md" style="left: 45%; bottom: -4500px; animation-duration: 39s; animation-delay: 15s;"></div>
+        <div class="heart heart-sm" style="left: 3%; bottom: -1200px; animation-duration: 26s; animation-delay: 5s;"></div>
+        <div class="heart heart-md" style="left: 32%; bottom: -2400px; animation-duration: 35s; animation-delay: 20s;"></div>
+        <div class="heart heart-lg" style="left: 69%; bottom: -3300px; animation-duration: 50s; animation-delay: 22s;"></div>
+        <div class="heart heart-sm" style="left: 97%; bottom: -750px; animation-duration: 19s; animation-delay: 7s;"></div>
+        <div class="heart heart-md" style="left: 39%; bottom: -900px; animation-duration: 29s; animation-delay: 9s;"></div>
+    </div>
+    <!-- End Floating Heart Background Layer -->
+
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Removed: Big Static Heart Element -->
+        
+        <!-- Gallery Header -->
+        <header class="text-center mb-12 relative z-20">
+            <h1 class="text-6xl font-extrabold text-rose-800 leading-tight tracking-tighter drop-shadow-lg">
+                💗June💗
+            </h1>
+            <p class="mt-4 text-xl text-rose-500 max-w-2xl mx-auto">
+                Our favorite memories, big and small.
+            </p>
+        </header>
+
+        <!-- Image Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+            
+            <!-- Items 1 to 25 -->
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <!-- Replace the placeholder URL below with your actual "First Date" picture URL! -->
+                <img src="1.jpg" alt="Moment 1: Our First Date" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="2.jpg" alt="Moment 2: The Beach Trip" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="3.jpg" alt="Moment 3: Our Furry Friends" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="4.jpg" alt="Moment 4: Two Year Anniversary" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="5.jpg" alt="Moment 5: Christmas Morning" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="6.jpg" alt="Moment 6: The Concert Night" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="7.jpg" alt="Moment 7: Mountain Hike" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="8.jpg" alt="Moment 8: Cooking Dinner Together" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="9.jpg" alt="Moment 9: The Day I Said Yes" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="10.jpg" alt="Moment 10: Summer Picnic" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="11.jpg" alt="Moment 11: Route 66 Road Trip" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="12.jpg" alt="Moment 12: New Year's Eve Kiss" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="13.jpg" alt="Moment 13: Moving in Together" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="14.jpg" alt="Moment 14: Birthday Surprise" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="15.jpg" alt="Moment 15: Snow Day Cuddles" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="16.jpg" alt="Moment 16: Graduation Celebration" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="17.jpg" alt="Moment 17: Paris Vacation" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="18.jpg" alt="Moment 18: Stargazing Night" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="19.jpg" alt="Moment 19: Lazy Movie Marathon" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="20.jpg" alt="Moment 20: New Car Ride" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="21.jpg" alt="Moment 21: Family Dinner" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="22.jpg" alt="Moment 22: Board Game Night" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="23.jpg" alt="Moment 23: Our First Home" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="24.jpg" alt="Moment 24: Late Night Talks" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+            <a href="#" class="group block gallery-item-ratio overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-rose-500/50">
+                <img src="25.jpg" alt="Moment 25: Together Always" class="object-cover transition duration-300 group-hover:opacity-90" loading="lazy"/>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Image Modal (Hidden by Default) -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none z-50">
+        <!-- Inner container for the smooth scale transform effect -->
+        <div id="modal-content" class="relative max-w-2xl max-h-[90vh] w-full transform transition-all duration-300 scale-90">
+            
+            <img id="modal-image" src="" alt="" class="w-full h-auto max-h-full object-contain rounded-xl shadow-2xl" />
+            <!-- Caption -->
+            <p id="modal-caption" class="text-center mt-4 text-white text-lg font-medium tracking-wide"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryGrid = document.getElementById('gallery-grid');
+            const imageModal = document.getElementById('image-modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalCaption = document.getElementById('modal-caption');
+            const modalContent = document.getElementById('modal-content');
+
+            // Function to create and animate a heart burst upon clicking an image
+            const flutterHeartBurst = () => {
+                const rect = modalContent.getBoundingClientRect();
+                const heartSize = 40; // The size defined in CSS
+                const maxDistance = 180; // Max spread distance
+                const totalHearts = 30;
+                const heartsPerCorner = Math.floor(totalHearts / 4);
+
+                // Define the 4 corner points (adjusted for scroll and heart size)
+                const corners = [
+                    // 1. Top-Left (TL)
+                    { 
+                        startX: rect.left + window.scrollX - (heartSize / 2), 
+                        startY: rect.top + window.scrollY - (heartSize / 2),
+                        // Dispersion: Right (+X), Down (+Y)
+                        getX: () => Math.random() * maxDistance * 0.8 + 20, 
+                        getY: () => Math.random() * maxDistance + 20
+                    },
+                    // 2. Top-Right (TR)
+                    { 
+                        startX: rect.right + window.scrollX - (heartSize / 2), 
+                        startY: rect.top + window.scrollY - (heartSize / 2),
+                        // Dispersion: Left (-X), Down (+Y)
+                        getX: () => -(Math.random() * maxDistance * 0.8 + 20), // Negative X
+                        getY: () => Math.random() * maxDistance + 20
+                    },
+                    // 3. Bottom-Right (BR)
+                    { 
+                        startX: rect.right + window.scrollX - (heartSize / 2), 
+                        startY: rect.bottom + window.scrollY - (heartSize / 2),
+                        // Dispersion: Left (-X), Up (-Y)
+                        getX: () => -(Math.random() * maxDistance * 0.8 + 20), // Negative X
+                        getY: () => -(Math.random() * maxDistance + 20)  // Negative Y
+                    },
+                    // 4. Bottom-Left (BL)
+                    { 
+                        startX: rect.left + window.scrollX - (heartSize / 2), 
+                        startY: rect.bottom + window.scrollY - (heartSize / 2),
+                        // Dispersion: Right (+X), Up (-Y)
+                        getX: () => Math.random() * maxDistance * 0.8 + 20, 
+                        getY: () => -(Math.random() * maxDistance + 20) // Negative Y
+                    },
+                ];
+
+                // Remove existing burst container if it somehow persists
+                const existingBurst = document.getElementById('heart-burst-container');
+                if (existingBurst) existingBurst.remove();
+
+                const burstContainer = document.createElement('div');
+                burstContainer.id = 'heart-burst-container';
+                burstContainer.className = 'fixed inset-0 pointer-events-none z-[60]'; 
+                document.body.appendChild(burstContainer);
+                
+                // Loop through the four corners
+                corners.forEach(corner => {
+                    for (let i = 0; i < heartsPerCorner; i++) {
+                        const heart = document.createElement('div');
+                        heart.className = 'burst-heart';
+
+                        // Calculate end positions using the corner's defined dispersion functions
+                        const endX = corner.getX();
+                        const endY = corner.getY();
+                        
+                        // Pass calculated end positions as CSS variables (relative to the start position 0,0)
+                        heart.style.setProperty('--end-x', `${endX}px`);
+                        heart.style.setProperty('--end-y', `${endY}px`);
+
+                        // Set the heart's START position to the corner
+                        heart.style.left = `${corner.startX}px`;
+                        heart.style.top = `${corner.startY}px`;
+
+                        // Add slight randomization to animation delay for a staggered effect
+                        heart.style.animationDelay = `${(Math.random() * 0.3)}s`;
+                        
+                        burstContainer.appendChild(heart);
+                    }
+                });
+
+                // Remove the container after the animation finishes (1.5s + small buffer)
+                setTimeout(() => {
+                    burstContainer.remove();
+                }, 1600);
+            };
+
+            // Function to open the modal
+            const openModal = (src, alt) => {
+                modalImage.src = src;
+                modalImage.alt = alt;
+                modalCaption.textContent = alt;
+                
+                // 1. Show modal overlay
+                imageModal.classList.remove('opacity-0', 'pointer-events-none');
+                imageModal.classList.add('opacity-100', 'pointer-events-auto');
+
+                // 2. Apply scale transition for the "pop-out" effect
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-90');
+                    modalContent.classList.add('scale-100');
+                    // 3. Trigger the heart flutter burst *after* the content is fully positioned
+                    flutterHeartBurst();
+                }, 50); // Small delay to ensure modal CSS is applied
+
+                document.body.style.overflow = 'hidden'; // Prevent scrolling background
+            };
+
+            // Function to close the modal
+            const closeModal = () => {
+                // 1. Apply reverse scale transition
+                modalContent.classList.remove('scale-100');
+                modalContent.classList.add('scale-90');
+                
+                // 2. Hide modal overlay after the scale transition completes (300ms)
+                setTimeout(() => {
+                    imageModal.classList.remove('opacity-100', 'pointer-events-auto');
+                    imageModal.classList.add('opacity-0', 'pointer-events-none');
+                    document.body.style.overflow = ''; // Restore scrolling
+                }, 300); 
+            };
+
+            // 1. Click Listener for Gallery Items
+            galleryGrid.addEventListener('click', (event) => {
+                const link = event.target.closest('a.group');
+
+                if (link) {
+                    event.preventDefault(); 
+                    const img = link.querySelector('img');
+                    if (img) {
+                        openModal(img.src, img.alt);
+                    }
+                }
+            });
+
+            // 2. Click Listener for Modal Overlay (to close when clicking outside the image)
+            imageModal.addEventListener('click', (event) => {
+                // Check if the click target is the modal background or the caption, but not the image itself
+                if (event.target === imageModal || event.target === modalCaption) {
+                    closeModal();
+                }
+            });
+            
+            // 3. Keyboard Listener for Escape Key
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && imageModal.classList.contains('opacity-100')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
